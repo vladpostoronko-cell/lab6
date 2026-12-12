@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — ЛР №6</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/common.js"></script>
+    <script defer src="js/news.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap">
+        <p class="eyebrow">Лабораторная работа №6</p>
+        <h1>AJAX и JavaScript</h1>
+        <nav aria-label="Страницы">
+            <a href="index.html">Поиск</a>
+            <a href="news.html" aria-current="page">Новости</a>
+            <a href="schedule.html">Расписание</a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    <section class="workspace" aria-labelledby="page-title">
+        <h2 id="page-title" class="news-heading">Новости</h2>
+        <p class="intro">Учебная новостная лента: по 5 записей на странице, без перезагрузки.</p>
+        <form id="news-form" class="toolbar">
+            <div class="field field-grow">
+                <label for="news-query">Поиск по тексту новостей</label>
+                <div class="search-control">
+                    <input id="news-query" type="search" placeholder="Например, JavaScript AJAX" autocomplete="off" maxlength="100">
+                    <button type="submit" class="search-button" aria-label="Найти">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m14.5 14.5 6 6"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="news-sort">Сортировка</label>
+                <select id="news-sort">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="asc">По названию: А — Я</option>
+                    <option value="desc">По названию: Я — А</option>
+                </select>
+            </div>
+        </form>
+        <p id="news-restore" class="restore-note" hidden>Зелёным отмечены результаты, восстановленные из cookies.</p>
+        <div id="news-list" class="news-list"></div>
+        <p id="news-status" class="status" role="status">Загрузка новостей…</p>
+        <nav id="pagination" class="pagination" aria-label="Страницы новостей"></nav>
+    </section>
+</main>
+<dialog id="news-modal" class="news-dialog" aria-labelledby="modal-title">
+    <div class="modal-head">
+        <h2 id="modal-title">Новость</h2>
+        <button type="button" id="modal-close" class="close-button" aria-label="Закрыть новость">×</button>
+    </div>
+    <div class="modal-content">
+        <p id="modal-date" class="news-date"></p>
+        <p id="modal-text" class="modal-text" role="status"></p>
+    </div>
+</dialog>
+</body>
+</html>

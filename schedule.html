@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание — ЛР №6</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/common.js"></script>
+    <script defer src="js/schedule.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap">
+        <p class="eyebrow">Лабораторная работа №6</p>
+        <h1>AJAX и JavaScript</h1>
+        <nav aria-label="Страницы">
+            <a href="index.html">Поиск</a>
+            <a href="news.html">Новости</a>
+            <a href="schedule.html" aria-current="page">Расписание</a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    <section class="workspace schedule-workspace" aria-labelledby="page-title">
+        <div class="schedule-header">
+            <h2 id="page-title">Расписание</h2>
+            <div class="schedule-date" id="today-date" title="Текущая дата">—</div>
+            <div class="schedule-week" id="study-week" tabindex="0">— неделя<span class="week-tooltip" id="week-number"></span></div>
+        </div>
+        <form id="schedule-form" class="schedule-toolbar">
+            <div class="field">
+                <label for="subject-query">Название предмета</label>
+                <div class="search-control">
+                    <input id="subject-query" type="search" placeholder="Поиск предмета" maxlength="100">
+                    <button type="submit" class="search-button" aria-label="Найти предмет">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m14.5 14.5 6 6"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="schedule-filters">
+                <div class="field">
+                    <label for="course-select">Курс</label>
+                    <select id="course-select"><option value="">Все курсы</option></select>
+                </div>
+                <div class="field">
+                    <label for="group-select">Группа</label>
+                    <select id="group-select"><option value="">Все группы</option></select>
+                </div>
+                <div class="field">
+                    <label for="day-select">День недели</label>
+                    <select id="day-select">
+                        <option value="1">Понедельник</option>
+                        <option value="2">Вторник</option>
+                        <option value="3">Среда</option>
+                        <option value="4">Четверг</option>
+                        <option value="5">Пятница</option>
+                        <option value="6">Суббота</option>
+                        <option value="7">Воскресенье</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+        <p class="restore-note" id="schedule-restore" hidden>Зелёные поля — фильтры, восстановленные из cookies.</p>
+        <div class="white-panel schedule-panel">
+            <h3 id="schedule-heading">Занятия</h3>
+            <p id="schedule-origin" class="data-caption"></p>
+            <div id="schedule-list" class="schedule-list"></div>
+            <p id="schedule-status" class="status" role="status">Загрузка расписания…</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

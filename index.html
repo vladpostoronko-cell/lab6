@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX-поиск — ЛР №6</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/common.js"></script>
+    <script defer src="js/search.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap">
+        <p class="eyebrow">Лабораторная работа №6</p>
+        <h1>AJAX и JavaScript</h1>
+        <nav aria-label="Страницы">
+            <a href="index.html" aria-current="page">Поиск</a>
+            <a href="news.html">Новости</a>
+            <a href="schedule.html">Расписание</a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    <section class="workspace" aria-labelledby="page-title">
+        <h2 id="page-title">AJAX-поиск</h2>
+        <p class="intro">Поиск по никнеймам с загрузкой по 10 записей. Можно указать несколько слов.</p>
+        <form id="search-form" class="toolbar">
+            <div class="field field-grow">
+                <label for="search-input">Поиск по никнейму</label>
+                <div class="search-control">
+                    <input id="search-input" type="search" placeholder="Например, Code Web" autocomplete="off" maxlength="100">
+                    <button type="submit" class="search-button" aria-label="Найти">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m14.5 14.5 6 6"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="search-sort">Сортировка</label>
+                <select id="search-sort">
+                    <option value="asc">А — Я / A — Z</option>
+                    <option value="desc">Я — А / Z — A</option>
+                </select>
+            </div>
+        </form>
+        <div class="white-panel search-panel">
+            <div class="results-title"><h3>Результаты поиска</h3><span id="search-count">0 из 0</span></div>
+            <p id="search-restore" class="restore-note" hidden>Зелёным отмечены результаты, восстановленные из cookies.</p>
+            <ul id="search-results" class="result-list" aria-label="Найденные никнеймы"></ul>
+            <p id="search-status" class="status" role="status">Загрузка…</p>
+            <button id="load-more" type="button" class="load-more" hidden>Загрузить ещё 10</button>
+        </div>
+    </section>
+</main>
+</body>
+</html>

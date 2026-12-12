@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "nickname": "Alex Code"
+  },
+  {
+    "id": 2,
+    "nickname": "Alex Pixel"
+  },
+  {
+    "id": 3,
+    "nickname": "Alex Studio"
+  },
+  {
+    "id": 4,
+    "nickname": "Alex Web"
+  },
+  {
+    "id": 5,
+    "nickname": "Anna Code"
+  },
+  {
+    "id": 6,
+    "nickname": "Anna Design"
+  },
+  {
+    "id": 7,
+    "nickname": "Anna Light"
+  },
+  {
+    "id": 8,
+    "nickname": "Anna Pixel"
+  },
+  {
+    "id": 9,
+    "nickname": "Artem Dev"
+  },
+  {
+    "id": 10,
+    "nickname": "Artem Web"
+  },
+  {
+    "id": 11,
+    "nickname": "Code Atlas"
+  },
+  {
+    "id": 12,
+    "nickname": "Code Harbor"
+  },
+  {
+    "id": 13,
+    "nickname": "Code Horizon"
+  },
+  {
+    "id": 14,
+    "nickname": "Code Lab"
+  },
+  {
+    "id": 15,
+    "nickname": "Code Orbit"
+  },
+  {
+    "id": 16,
+    "nickname": "Code River"
+  },
+  {
+    "id": 17,
+    "nickname": "Code Spark"
+  },
+  {
+    "id": 18,
+    "nickname": "Code Spring"
+  },
+  {
+    "id": 19,
+    "nickname": "Code Star"
+  },
+  {
+    "id": 20,
+    "nickname": "Code Studio"
+  },
+  {
+    "id": 21,
+    "nickname": "Code Wave"
+  },
+  {
+    "id": 22,
+    "nickname": "Code Web"
+  },
+  {
+    "id": 23,
+    "nickname": "Daria Code"
+  },
+  {
+    "id": 24,
+    "nickname": "Daria Photo"
+  },
+  {
+    "id": 25,
+    "nickname": "Dev Falcon"
+  },
+  {
+    "id": 26,
+    "nickname": "Dev North"
+  },
+  {
+    "id": 27,
+    "nickname": "Dev Vector"
+  },
+  {
+    "id": 28,
+    "nickname": "Digital Atlas"
+  },
+  {
+    "id": 29,
+    "nickname": "Digital Wave"
+  },
+  {
+    "id": 30,
+    "nickname": "Ivan Code"
+  },
+  {
+    "id": 31,
+    "nickname": "Ivan Web"
+  },
+  {
+    "id": 32,
+    "nickname": "Lena Code"
+  },
+  {
+    "id": 33,
+    "nickname": "Lena Studio"
+  },
+  {
+    "id": 34,
+    "nickname": "Maria Code"
+  },
+  {
+    "id": 35,
+    "nickname": "Maria Pixel"
+  },
+  {
+    "id": 36,
+    "nickname": "Max Code"
+  },
+  {
+    "id": 37,
+    "nickname": "Max Design"
+  },
+  {
+    "id": 38,
+    "nickname": "Nikita Code"
+  },
+  {
+    "id": 39,
+    "nickname": "Nikita Dev"
+  },
+  {
+    "id": 40,
+    "nickname": "Pixel Fox"
+  },
+  {
+    "id": 41,
+    "nickname": "Pixel Web"
+  },
+  {
+    "id": 42,
+    "nickname": "Studio Nova"
+  },
+  {
+    "id": 43,
+    "nickname": "Web Atlas"
+  },
+  {
+    "id": 44,
+    "nickname": "Web Code"
+  },
+  {
+    "id": 45,
+    "nickname": "Web Orbit"
+  },
+  {
+    "id": 46,
+    "nickname": "Web Star"
+  },
+  {
+    "id": 47,
+    "nickname": "Web Wave"
+  },
+  {
+    "id": 48,
+    "nickname": "Алиса Веб"
+  },
+  {
+    "id": 49,
+    "nickname": "Анна Код"
+  },
+  {
+    "id": 50,
+    "nickname": "Иван Программист"
+  },
+  {
+    "id": 51,
+    "nickname": "Код Мастер"
+  },
+  {
+    "id": 52,
+    "nickname": "Ник Веб"
+  },
+  {
+    "id": 53,
+    "nickname": "Студент Код"
+  },
+  {
+    "id": 54,
+    "nickname": "Студент Веб"
+  }
+]
