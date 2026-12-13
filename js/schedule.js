@@ -98,12 +98,18 @@ class SchedulePage {
                 this.fields.query.value = saved.query;
                 this.fields.query.classList.add("filter-restored");
             }
-            const wantedCourse = restored && typeof saved.course === "string" ? saved.course : String(schedule.defaultCourse ?? "");
+            const availableCourses = [...this.fields.course.options].map(option => option.value);
+            const wantedCourse = restored && availableCourses.includes(saved.course)
+                ? saved.course : String(schedule.defaultCourse ?? "");
             if ([...this.fields.course.options].some(option => option.value === wantedCourse)) {
                 this.fields.course.value = wantedCourse;
                 if (restored && saved.course === wantedCourse) this.fields.course.classList.add("filter-restored");
             }
-            const wantedGroup = restored && typeof saved.group === "string" ? saved.group : (schedule.defaultGroup ?? "");
+            const availableGroups = this.lessons.filter(lesson =>
+                !wantedCourse || String(lesson.course) === wantedCourse
+            ).map(lesson => lesson.group);
+            const wantedGroup = restored && (saved.group === "" || availableGroups.includes(saved.group))
+                ? saved.group : (schedule.defaultGroup ?? "");
             this.fillGroups(wantedGroup);
             if (restored && saved.group === this.fields.group.value) this.fields.group.classList.add("filter-restored");
             if (restored && /^[1-7]$/.test(saved.day)) {
@@ -185,8 +191,10 @@ class SchedulePage {
         pair.append(element("span", "", time));
 
         const subject = element("span", "lesson-subject", lesson.subject);
-        subject.append(element("small", "", lesson.teacher));
-        const room = element("span", "lesson-room", "ауд. " + lesson.room);
+        const subtitle = lesson.type === "Не указан" ? "Тип занятия не указан" : lesson.type;
+        subject.append(element("small", "", subtitle + (lesson.note === "Перенос." ? " · перенос" : "")));
+        const modeLabels = { "Дистант": "Дистант", "Очно": "Очно", "Дистант или очно": "Дистант / очно" };
+        const room = element("span", "lesson-room", modeLabels[lesson.format] || (lesson.room ? "ауд. " + lesson.room : "—"));
 
         summary.append(day, pair, subject, room);
 
@@ -194,12 +202,14 @@ class SchedulePage {
         [
             ["Предмет", lesson.subject],
             ["Тип занятия", lesson.type],
-            ["Преподаватель", lesson.teacher],
-            ["Аудитория", lesson.room],
+            ["Формат занятия", lesson.format || "Не указан"],
+            ["Преподаватель", lesson.teacher || "Не указан"],
+            ["Аудитория", lesson.room || (lesson.format === "Дистант" ? "Не требуется" : "Не указана")],
             ["Курс / группа", lesson.course + " курс, " + lesson.group],
             ["Время", lesson.pair + " пара (" + time + ")"],
             ["Неделя", lesson.week === "both" ? "Каждую неделю" : (lesson.week === "upper" ? "Верхняя" : "Нижняя")],
-            ["Дата", formatDate(date)]
+            ["Дата", formatDate(date)],
+            ...(lesson.note ? [["Примечание", lesson.note]] : [])
         ].forEach(([label, value]) => {
             const block = element("div");
             block.append(element("dt", "", label), element("dd", "", value));
